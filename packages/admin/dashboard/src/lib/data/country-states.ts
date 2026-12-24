@@ -1,3 +1,5 @@
+import i18n from "i18next"
+
 export type CountryProvinceObject = {
   type:
     | "province"
@@ -28,7 +30,9 @@ export function getCountryProvinceObjectByIso2(
 }
 
 /**
- * Find the name of a province by its ISO 3166-2 alpha-1 sub-division code
+ * Find the name of a province by its ISO 3166-2 alpha-1 sub-division code, for
+ * display: provinces of Iran are in Persian when the dashboard is. The names in
+ * `options` stay English, because some forms store them.
  * @param iso2 - The ISO 3166-2 alpha-1 sub-division code
  */
 export function getProvinceByIso2(iso2: string | null | undefined) {
@@ -37,6 +41,10 @@ export function getProvinceByIso2(iso2: string | null | undefined) {
   }
 
   const key = iso2.toUpperCase()
+
+  if (i18n.language === "fa" && iranProvincesFa[key]) {
+    return iranProvincesFa[key]
+  }
 
   for (const country in countryProvinceMap) {
     if (countryProvinceMap[country].options[key]) {
@@ -60,6 +68,40 @@ export function isProvinceInCountry(
   const country = countryProvinceMap[countryCode.toUpperCase()]
 
   return country?.options[code] !== undefined
+}
+
+const iranProvincesFa: Record<string, string> = {
+  "IR-00": "مرکزی",
+  "IR-01": "گیلان",
+  "IR-02": "مازندران",
+  "IR-03": "آذربایجان شرقی",
+  "IR-04": "آذربایجان غربی",
+  "IR-05": "کرمانشاه",
+  "IR-06": "خوزستان",
+  "IR-07": "فارس",
+  "IR-08": "کرمان",
+  "IR-09": "خراسان رضوی",
+  "IR-10": "اصفهان",
+  "IR-11": "سیستان و بلوچستان",
+  "IR-12": "کردستان",
+  "IR-13": "همدان",
+  "IR-14": "چهارمحال و بختیاری",
+  "IR-15": "لرستان",
+  "IR-16": "ایلام",
+  "IR-17": "کهگیلویه و بویراحمد",
+  "IR-18": "بوشهر",
+  "IR-19": "زنجان",
+  "IR-20": "سمنان",
+  "IR-21": "یزد",
+  "IR-22": "هرمزگان",
+  "IR-23": "تهران",
+  "IR-24": "اردبیل",
+  "IR-25": "قم",
+  "IR-26": "قزوین",
+  "IR-27": "گلستان",
+  "IR-28": "خراسان شمالی",
+  "IR-29": "خراسان جنوبی",
+  "IR-30": "البرز",
 }
 
 const countryProvinceMap: Record<string, CountryProvinceObject> = {

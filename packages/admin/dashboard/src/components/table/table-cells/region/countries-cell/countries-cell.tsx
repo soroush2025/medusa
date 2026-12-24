@@ -1,7 +1,7 @@
 import { HttpTypes } from "@medusajs/types"
 import { useTranslation } from "react-i18next"
 
-import { countries as COUNTRIES } from "../../../../../lib/data/countries"
+import { getCountryByIso2 } from "../../../../../lib/data/countries"
 import { ListSummary } from "../../../../common/list-summary"
 import { PlaceholderCell } from "../../common/placeholder-cell"
 
@@ -17,8 +17,8 @@ export const CountriesCell = ({ countries }: CountriesCellProps) => {
   const list = countries
     .map(
       (country) =>
-        country.display_name ||
-        COUNTRIES.find((c) => c.iso_2 === country.iso_2)?.display_name
+        getCountryByIso2(country.iso_2 ?? null)?.display_name ||
+        country.display_name
     )
     .filter(Boolean) as string[]
 

@@ -6,7 +6,10 @@ import {
 } from "react"
 import { Select } from "@medusajs/ui"
 import { useTranslation } from "react-i18next"
-import { getCountryProvinceObjectByIso2 } from "../../../lib/data/country-states"
+import {
+  getCountryProvinceObjectByIso2,
+  getProvinceByIso2,
+} from "../../../lib/data/country-states"
 
 export const ProvinceSelect = forwardRef<
   HTMLButtonElement,
@@ -48,7 +51,7 @@ export const ProvinceSelect = forwardRef<
             key={iso2}
             value={valueAs === "iso_2" ? iso2.toLowerCase() : name}
           >
-            {name}
+            {getProvinceByIso2(iso2) || name}
           </Select.Item>
         )
       }

@@ -1,6 +1,6 @@
 import { HttpTypes } from "@medusajs/types"
 
-import { countries, getCountryByIso2 } from "./data/countries"
+import { getCountryByIso2 } from "./data/countries"
 import { getProvinceByIso2, isProvinceInCountry } from "./data/country-states"
 
 export const isSameAddress = (
@@ -78,16 +78,14 @@ export const getFormattedAddress = ({
     formattedAddress.push(cityProvincePostal)
   }
 
-  if (country) {
-    formattedAddress.push(country.display_name!)
-  } else if (country_code) {
-    const country = getCountryByIso2(country_code)
+  // Our own list first: it follows the language of the dashboard
+  const countryName =
+    getCountryByIso2(country_code || country?.iso_2 || null)?.display_name ||
+    country?.display_name ||
+    country_code?.toUpperCase()
 
-    if (country) {
-      formattedAddress.push(country.display_name)
-    } else {
-      formattedAddress.push(country_code.toUpperCase())
-    }
+  if (countryName) {
+    formattedAddress.push(countryName)
   }
 
   return formattedAddress
@@ -98,6 +96,5 @@ export const getFormattedCountry = (countryCode: string | null | undefined) => {
     return ""
   }
 
-  const country = countries.find((c) => c.iso_2 === countryCode)
-  return country ? country.display_name : countryCode
+  return getCountryByIso2(countryCode)?.display_name || countryCode
 }

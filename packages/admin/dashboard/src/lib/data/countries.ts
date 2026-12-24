@@ -1,8 +1,13 @@
 import type { HttpTypes } from "@medusajs/types"
+import i18n from "i18next"
 
 export interface StaticCountry
   extends Required<Omit<HttpTypes.AdminRegionCountry, "id">> {}
 
+/**
+ * Find a country by its code. In a Persian dashboard its `display_name` is
+ * Persian; the shared `countries` list, which the pickers search, is not changed.
+ */
 export function getCountryByIso2(
   iso2: string | null
 ): StaticCountry | undefined {
@@ -10,7 +15,20 @@ export function getCountryByIso2(
     return
   }
 
-  return countries.find((c) => c.iso_2.toLowerCase() === iso2.toLowerCase())
+  const country = countries.find(
+    (c) => c.iso_2.toLowerCase() === iso2.toLowerCase()
+  )
+
+  if (!country || i18n.language !== "fa") {
+    return country
+  }
+
+  const name = new Intl.DisplayNames("fa", {
+    type: "region",
+    fallback: "none",
+  }).of(country.iso_2.toUpperCase())
+
+  return name ? { ...country, display_name: name } : country
 }
 
 export const countries: StaticCountry[] = [
