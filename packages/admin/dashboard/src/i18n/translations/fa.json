@@ -1283,8 +1283,8 @@
       "statusTitle": "وضعیت پرداخت",
       "status": {
         "notPaid": "پرداخت نشده",
-        "authorized": "موجودی کافی",
-        "partiallyAuthorized": "موجودی ناکافی",
+        "authorized": "در انتظار دریافت وجه",
+        "partiallyAuthorized": "در انتظار دریافت بخشی از وجه",
         "awaiting": "در انتظار",
         "pending": "در انتظار",
         "captured": "پرداخت شده",

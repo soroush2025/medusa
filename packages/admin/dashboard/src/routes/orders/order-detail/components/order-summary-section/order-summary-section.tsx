@@ -413,7 +413,8 @@ const Item = ({
     <>
       <div
         key={item.id}
-        className="text-ui-fg-subtle grid grid-cols-2 items-center gap-x-4 px-6 py-4"
+        // the figures column grows to its content, so it never overlaps on a narrow card
+        className="text-ui-fg-subtle grid grid-cols-1 items-center gap-x-4 gap-y-2 px-6 py-4 md:grid-cols-[minmax(0,1fr)_minmax(min-content,1fr)]"
       >
         <div className=" flex justify-between gap-x-2 ">
           <div className=" group flex items-start gap-x-4">
@@ -452,14 +453,14 @@ const Item = ({
           )}
         </div>
 
-        <div className="grid grid-cols-3 items-center gap-x-4">
+        <div className="grid grid-cols-[repeat(3,minmax(min-content,1fr))] items-center gap-x-4">
           <div className="flex items-center justify-end gap-x-4">
             <Text size="small">
               {getLocaleAmount(item.unit_price, currencyCode)}
             </Text>
           </div>
 
-          <div className="flex items-center gap-x-2">
+          <div className="flex flex-wrap items-center gap-x-2 gap-y-1">
             <div className="w-fit min-w-[27px]">
               <Text size="small">
                 <span className="tabular-nums">{item.quantity}</span>x

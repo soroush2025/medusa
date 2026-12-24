@@ -129,7 +129,7 @@ export const CustomerGeneralSection = ({
           {t("fields.phone")}
         </Text>
         <Text size="small" leading="compact">
-          {customer.phone || "-"}
+          {customer.phone ? <bdi dir="ltr">{customer.phone}</bdi> : "-"}
         </Text>
       </div>
     </Container>

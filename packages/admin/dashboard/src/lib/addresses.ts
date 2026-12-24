@@ -1,6 +1,7 @@
 import { HttpTypes } from "@medusajs/types"
 
 import { countries, getCountryByIso2 } from "./data/countries"
+import { getProvinceByIso2, isProvinceInCountry } from "./data/country-states"
 
 export const isSameAddress = (
   a?: HttpTypes.AdminOrderAddress | null,
@@ -64,7 +65,12 @@ export const getFormattedAddress = ({
     formattedAddress.push(address_2)
   }
 
-  const cityProvincePostal = [city, province, postal_code]
+  // The address stores a province code; free text is shown as typed
+  const provinceName = isProvinceInCountry(country_code, province)
+    ? getProvinceByIso2(province)
+    : province
+
+  const cityProvincePostal = [city, provinceName, postal_code]
     .filter(Boolean)
     .join(" ")
 

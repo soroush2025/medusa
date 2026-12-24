@@ -62,6 +62,7 @@ const Contact = ({ data }: { data: HttpTypes.AdminOrder }) => {
 
   const phone = data.shipping_address?.phone || data.billing_address?.phone
   const email = data.email || ""
+  const at = email.lastIndexOf("@")
 
   return (
     <div className="text-ui-fg-subtle grid grid-cols-2 items-start px-6 py-4">
@@ -73,9 +74,11 @@ const Contact = ({ data }: { data: HttpTypes.AdminOrder }) => {
           <Text
             size="small"
             leading="compact"
-            className="text-pretty break-all"
+            className="text-pretty [overflow-wrap:anywhere]"
           >
-            {email}
+            {email.slice(0, at + 1)}
+            {at >= 0 && <wbr />}
+            {email.slice(at + 1)}
           </Text>
 
           <div className="flex justify-end">
@@ -89,7 +92,7 @@ const Contact = ({ data }: { data: HttpTypes.AdminOrder }) => {
               leading="compact"
               className="text-pretty break-all"
             >
-              {phone}
+              <bdi dir="ltr">{phone}</bdi>
             </Text>
 
             <div className="flex justify-end">
